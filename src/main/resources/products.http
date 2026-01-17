@@ -1,0 +1,48 @@
+### 1. Új termék létrehozása (POST)
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{
+  "name": "Ipari fúrógép",
+  "description": "Nagy teljesítményű, akkumulátoros fúrógép szett.",
+  "category": "Elektromos szerszámok",
+  "priceNet": 45000.00,
+  "taxRate": 27.0,
+  "quantity": 15
+}
+### 2. Új termék létrehozása (POST)
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{
+  "name": "nagy Salátás tál",
+  "description": "műanyag salátás tál fedő nélkül.",
+  "category": "Konyhai eszközök",
+  "priceNet": 1333.00,
+  "taxRate": 27.0,
+  "quantity": 22,
+  "sku": "SAL123222",
+  "packaging_type": "DB"
+}
+
+### 2. Összes termék lekérdezése (GET)
+GET http://localhost:8080/api/products
+Accept: application/json
+
+### 3. Egy konkrét termék lekérdezése ID alapján (GET)
+# Cseréld ki az 1-est a létrehozáskor kapott tényleges ID-ra
+GET http://localhost:8080/api/products/2
+Accept: application/json
+
+### 4. Hibás termék létrehozása (Validáció tesztelése)
+# Ez hibát kell dobjon, mert az ár negatív
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{
+  "name": "Hibás termék",
+  "category": "Teszt",
+  "priceNet": -100.00,
+  "taxRate": 27.0,
+  "quantity": 5
+}
