@@ -19,7 +19,7 @@ public class ProductMapper {
                 .taxRate(dto.getTaxRate())
                 .quantity(dto.getQuantity() != null ? dto.getQuantity() : 0)
                 .packagingType(dto.getPackagingType())
-                 .sku(dto.getSku()) // Ha a CreateDto-ban is felvetted
+                .sku(dto.getSku())
                 .isActive(true)
                 .build();
     }
@@ -42,7 +42,7 @@ public class ProductMapper {
         dto.setIsActive(entity.getIsActive());
         dto.setCreatedAt(entity.getCreatedAt());
         dto.setUpdatedAt(entity.getUpdatedAt());
-        dto.setExpiryDate(entity.getExpiryDate()); // Ha van ilyen meződ az Entity-ben is
+        dto.setExpiryDate(entity.getExpiryDate());
 
         return dto;
     }

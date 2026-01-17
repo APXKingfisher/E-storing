@@ -5,17 +5,17 @@ import com.example.estoragebackend.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor // Automatikusan beinjektálja a repository-t
+@RequiredArgsConstructor
 public class ProductService {
 
     private final ProductRepository productRepository;
 
     @Transactional
     public Product saveProduct(Product product) {
-        // Itt lehetnének extra üzleti ellenőrzések
         return productRepository.save(product);
     }
 
