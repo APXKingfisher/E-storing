@@ -21,7 +21,7 @@ public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long productId;
+    private Long id;
 
     @NotBlank
     @Column(nullable = false)
@@ -30,9 +30,9 @@ public class Product {
     @Column(columnDefinition = "TEXT")
     private String description;
 
-    @NotBlank
-    @Column(nullable = false, length = 100)
-    private String category;
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private Category category;
 
     @Column(length = 50, unique = true)
     private String sku;
@@ -49,7 +49,6 @@ public class Product {
     @Column(precision = 5, scale = 2, nullable = false)
     private BigDecimal taxRate;
 
-
     @Column(precision = 12, scale = 2, insertable = false, updatable = false)
     @org.hibernate.annotations.Generated
     private BigDecimal priceGross;
@@ -57,8 +56,9 @@ public class Product {
     @Builder.Default
     private Integer quantity = 0;
 
-    @Column(length = 50)
-    private String packagingType;
+    @ManyToOne
+    @JoinColumn(name = "packing_id")
+    private Packing packing;
 
     @Builder.Default
     private Boolean isActive = true;
